@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>monster_days - Jugadores</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>monster_days</h1>
+        <p>Módulo de jugadores y ranking</p>
+    </header>
+
+    <main>
+        <!-- Formulario de registro y edición (novalidate: las validaciones las hace el servidor) -->
+        <section class="tarjeta">
+            <h2 id="tituloFormulario">Registrar jugador</h2>
+            <form id="formJugador" novalidate>
+                <div class="campo">
+                    <label for="nombreUsuario">Nombre de usuario</label>
+                    <input type="text" id="nombreUsuario" placeholder="Ej: guerrero_01">
+                    <span class="error" id="error-nombreUsuario"></span>
+                </div>
+                <div class="campo">
+                    <label for="correo">Correo electrónico</label>
+                    <input type="text" id="correo" placeholder="Ej: jugador@correo.com">
+                    <span class="error" id="error-correo"></span>
+                </div>
+                <div class="campo">
+                    <label for="fechaNacimiento">Fecha de nacimiento</label>
+                    <input type="date" id="fechaNacimiento">
+                    <span class="error" id="error-fechaNacimiento"></span>
+                </div>
+                <div class="campo">
+                    <label for="nivelActual">Nivel actual (1 a 4)</label>
+                    <input type="text" id="nivelActual" value="1">
+                    <span class="error" id="error-nivelActual"></span>
+                </div>
+                <div class="campo">
+                    <label for="puntajeTotal">Puntaje total</label>
+                    <input type="text" id="puntajeTotal" value="0">
+                    <span class="error" id="error-puntajeTotal"></span>
+                </div>
+                <div class="botones">
+                    <button type="submit" id="btnGuardar">Guardar</button>
+                    <button type="button" id="btnCancelar" class="secundario">Cancelar</button>
+                </div>
+            </form>
+            <div id="mensaje" role="status"></div>
+        </section>
+
+        <!-- Listado de jugadores -->
+        <section class="tarjeta">
+            <h2>Jugadores registrados</h2>
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th><th>Usuario</th><th>Correo</th><th>Nacimiento</th>
+                            <th>Nivel</th><th>Puntaje</th><th>Registro</th><th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaJugadores"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Ranking top 10 -->
+        <section class="tarjeta">
+            <h2>Ranking (Top 10)</h2>
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr><th>Puesto</th><th>Usuario</th><th>Nivel</th><th>Puntaje</th></tr>
+                    </thead>
+                    <tbody id="tablaRanking"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
